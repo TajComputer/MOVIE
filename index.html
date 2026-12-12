@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
-<title>MOVIE HUB 4U — নতুন মুভি ডাউনলোড</title>
+<title>MOVIE HUB 4U — New Movie Downloads</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -61,18 +61,39 @@
   .search-toggle{
     background:none;border:0;width:44px;height:44px;display:grid;place-items:center;color:#fff;padding:0;flex:none;
   }
+  .lang-toggle{
+    display:flex;align-items:center;flex:none;margin-left:4px;
+    border:1px solid rgba(255,255,255,.55);border-radius:999px;
+    background:rgba(0,0,0,.65);padding:3px;
+  }
+  .lang-toggle button{
+    background:none;border:0;color:#d6d6d6;border-radius:999px;
+    padding:6px 13px;min-height:34px;font-size:13.5px;font-weight:700;line-height:1;
+    transition:background .2s,color .2s;white-space:nowrap;
+  }
+  .lang-toggle button:hover{color:#fff}
+  .lang-toggle button.on{background:var(--red);color:#fff}
+  .lang-toggle .lang-sep{color:rgba(255,255,255,.45);font-size:13px;padding:0 1px}
   @media(max-width:760px){
-    header.top{gap:14px;min-height:58px;flex-wrap:wrap;padding-top:2px;padding-bottom:2px}
-    .logo{font-size:21px;padding:10px 0}
-    nav.main{gap:16px;order:3;width:100%;margin-top:-6px}
+    header.top{gap:10px;min-height:58px;flex-wrap:wrap;padding-top:2px;padding-bottom:2px}
+    .logo{font-size:19px;padding:10px 0}
+    nav.main{gap:16px;order:4;width:100%;margin-top:-6px}
     nav.main button{font-size:13.5px;min-height:38px}
     .search-toggle{display:none}
-    .search input{width:148px;opacity:1;border-color:rgba(255,255,255,.55);font-size:13.5px}
-    .search.open input,.search:focus-within input{width:148px}
+    .search{order:2}
+    .search input{width:112px;opacity:1;border-color:rgba(255,255,255,.55);font-size:13.5px;padding:8px 10px}
+    .search.open input,.search:focus-within input{width:112px}
+    .lang-toggle{order:3;margin-left:0}
+    .lang-toggle button{padding:6px 9px;font-size:12.5px;min-height:32px}
+  }
+  @media(max-width:370px){
+    .logo{font-size:17px}
+    .search input,.search.open input,.search:focus-within input{width:92px}
+    .lang-toggle button{padding:6px 7px}
   }
 
   /* ================= hero billboard ================= */
-  .hero{position:relative;height:92vh;min-height:540px;max-height:920px;background:#000;overflow:hidden}
+  .hero{position:relative;height:92vh;min-height:680px;max-height:920px;background:#000;overflow:hidden}
   .hero img.bg{
     position:absolute;inset:0;width:100%;height:100%;
     object-fit:cover;object-position:center 18%;
@@ -80,13 +101,15 @@
   .hero .shade-l{position:absolute;inset:0;background:linear-gradient(77deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.45) 42%,transparent 72%)}
   .hero .shade-b{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.65) 82%,#000 100%)}
   .hero-cap{
-    position:absolute;left:var(--pad);bottom:17%;width:min(640px,88vw);z-index:2;
+    position:absolute;left:var(--pad);top:104px;bottom:17%;width:min(640px,88vw);z-index:2;
+    display:flex;flex-direction:column;justify-content:flex-end;
   }
   .hero-kicker{
     display:flex;align-items:center;gap:9px;color:#fff;font-family:Archivo,sans-serif;
     font-size:13px;font-weight:800;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;
   }
   .hero-kicker b{color:var(--red);font-size:19px;letter-spacing:0}
+  html[lang="bn"] .hero-kicker{letter-spacing:1px;text-transform:none;font-family:"Hind Siliguri",sans-serif}
   .hero-cap h1{
     margin:0;font-family:Archivo,sans-serif;font-weight:900;text-transform:uppercase;
     font-size:clamp(38px,6.2vw,84px);line-height:.98;letter-spacing:-1px;
@@ -115,9 +138,9 @@
     padding:8px 64px 8px 14px;font-size:15px;
   }
   @media(max-width:760px){
-    .hero{height:82vh;min-height:500px}
+    .hero{height:82vh;min-height:640px}
     .hero img.bg{object-position:center 12%}
-    .hero-cap{bottom:13%}
+    .hero-cap{top:128px;bottom:12%}
     .hero-age{display:none}
     .btn-play,.btn-info{font-size:16px;padding:9px 22px 9px 18px;min-height:46px}
   }
@@ -322,39 +345,44 @@
 
   <!-- ======= navbar ======= -->
   <header class="top" id="topBar">
-    <a class="logo" href="#" id="logoHome" aria-label="MOVIE HUB 4U হোম">MOVIE HUB 4U</a>
-    <nav class="main" aria-label="মূল মেনু">
-      <button type="button" data-nav="home" class="on">Home</button>
-      <button type="button" data-nav="movies">Movies</button>
-      <button type="button" data-nav="latest">Latest</button>
-      <button type="button" data-nav="add">মুভি যোগ করুন</button>
+    <a class="logo" href="#" id="logoHome" aria-label="MOVIE HUB 4U home" data-i18n-aria="logoAria">MOVIE HUB 4U</a>
+    <nav class="main" aria-label="Main menu" data-i18n-aria="navAria">
+      <button type="button" data-nav="home" class="on" data-i18n="navHome">Home</button>
+      <button type="button" data-nav="movies" data-i18n="navMovies">Movies</button>
+      <button type="button" data-nav="latest" data-i18n="navLatest">Latest</button>
+      <button type="button" data-nav="add" data-i18n="navAdd">Add Movie</button>
     </nav>
     <div class="search" id="searchBox">
-      <button type="button" class="search-toggle" id="searchToggle" aria-label="খুঁজুন">
+      <button type="button" class="search-toggle" id="searchToggle" aria-label="Search" data-i18n-aria="searchAria">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="#fff" stroke-width="2.2"/><path d="M20.5 20.5 L16.7 16.7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
       </button>
-      <input id="searchInput" type="search" placeholder="Titles, people, genres" aria-label="মুভি খুঁজুন" />
+      <input id="searchInput" type="search" placeholder="Titles, people, genres" aria-label="Search movies" data-i18n-ph="searchPh" data-i18n-aria="searchInputAria" />
+    </div>
+    <div class="lang-toggle" role="group" aria-label="Language / ভাষা">
+      <button type="button" data-lang="bn" aria-pressed="false">বাংলা</button>
+      <span class="lang-sep" aria-hidden="true">|</span>
+      <button type="button" data-lang="en" class="on" aria-pressed="true">EN</button>
     </div>
   </header>
 
   <!-- ======= hero billboard ======= -->
-  <section class="hero" id="heroBox" aria-label="ফিচার্ড মুভি">
+  <section class="hero" id="heroBox" aria-label="Featured movie" data-i18n-aria="heroAria">
     <img class="bg" id="heroImg" alt="" />
     <div class="shade-l"></div>
     <div class="shade-b"></div>
     <div class="hero-cap">
-      <div class="hero-kicker"><b>M</b> MOVIE HUB 4U Featured</div>
+      <div class="hero-kicker"><b>M</b> <span data-i18n="heroKicker">MOVIE HUB 4U Featured</span></div>
       <h1 id="heroTitle"></h1>
       <div class="hero-meta" id="heroMeta"></div>
       <p id="heroDesc"></p>
       <div class="hero-btns">
         <a class="btn-play" id="heroPlay" href="#" target="_blank" rel="noopener">
           <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5 L21 12 L6 20.5 Z" fill="#000"/></svg>
-          Play
+          <span data-i18n="play">Play</span>
         </a>
         <button type="button" class="btn-info" id="heroInfo">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.2" stroke="#fff" stroke-width="2"/><path d="M12 11v5.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.5" fill="#fff"/></svg>
-          More Info
+          <span data-i18n="moreInfo">More Info</span>
         </button>
       </div>
     </div>
@@ -364,95 +392,95 @@
   <!-- ======= rows ======= -->
   <div class="rows" id="rowsBox">
     <section class="row" id="featuredSec">
-      <div class="row-head"><h2>Featured</h2></div>
+      <div class="row-head"><h2 data-i18n="rowFeatured">Featured</h2></div>
       <div class="row-wrap">
-        <button type="button" class="row-arrow prev" data-scroll="featuredTrack|-1" aria-label="আগের মুভি">‹</button>
+        <button type="button" class="row-arrow prev" data-scroll="featuredTrack|-1" aria-label="Previous movies" data-i18n-aria="prevAria">‹</button>
         <div class="row-track" id="featuredTrack"></div>
-        <button type="button" class="row-arrow next" data-scroll="featuredTrack|1" aria-label="পরের মুভি">›</button>
+        <button type="button" class="row-arrow next" data-scroll="featuredTrack|1" aria-label="Next movies" data-i18n-aria="nextAria">›</button>
       </div>
     </section>
 
     <section class="row" id="latestSec">
-      <div class="row-head"><h2>Latest Movies</h2></div>
+      <div class="row-head"><h2 data-i18n="rowLatest">Latest Movies</h2></div>
       <div class="row-wrap">
-        <button type="button" class="row-arrow prev" data-scroll="latestTrack|-1" aria-label="আগের মুভি">‹</button>
+        <button type="button" class="row-arrow prev" data-scroll="latestTrack|-1" aria-label="Previous movies" data-i18n-aria="prevAria">‹</button>
         <div class="row-track" id="latestTrack"></div>
-        <button type="button" class="row-arrow next" data-scroll="latestTrack|1" aria-label="পরের মুভি">›</button>
+        <button type="button" class="row-arrow next" data-scroll="latestTrack|1" aria-label="Next movies" data-i18n-aria="nextAria">›</button>
       </div>
     </section>
 
     <section class="row" id="trendingSec">
-      <div class="row-head"><h2>Trending Now</h2></div>
+      <div class="row-head"><h2 data-i18n="rowTrending">Trending Now</h2></div>
       <div class="row-wrap">
-        <button type="button" class="row-arrow prev" data-scroll="trendingTrack|-1" aria-label="আগের মুভি">‹</button>
+        <button type="button" class="row-arrow prev" data-scroll="trendingTrack|-1" aria-label="Previous movies" data-i18n-aria="prevAria">‹</button>
         <div class="row-track" id="trendingTrack"></div>
-        <button type="button" class="row-arrow next" data-scroll="trendingTrack|1" aria-label="পরের মুভি">›</button>
+        <button type="button" class="row-arrow next" data-scroll="trendingTrack|1" aria-label="Next movies" data-i18n-aria="nextAria">›</button>
       </div>
     </section>
   </div>
 
   <!-- ======= search / filter results ======= -->
   <section class="browse" id="resultsSec" hidden>
-    <h2 id="resultsTitle">মুভি</h2>
+    <h2 id="resultsTitle">Movies</h2>
     <div class="grid" id="resultsGrid"></div>
     <div class="empty" id="noResult" hidden>
-      <strong>কোনো মুভি পাওয়া যায়নি</strong>
-      অন্য নামে খুঁজুন, অথবা নিচের ফিল্টার বদলে দেখুন।
+      <strong data-i18n="emptyTitle">No movies found</strong>
+      <span data-i18n="emptyText">Try a different name, or change the filter below.</span>
     </div>
   </section>
 
   <!-- ======= browse by category / A-Z ======= -->
   <section class="browse" id="browseSec">
-    <h2>Browse</h2>
-    <div class="chips-row" id="catChips" aria-label="ক্যাটাগরি"></div>
-    <div class="az" id="azBar" aria-label="অক্ষর দিয়ে খুঁজুন"></div>
+    <h2 data-i18n="browse">Browse</h2>
+    <div class="chips-row" id="catChips" aria-label="Categories" data-i18n-aria="catAria"></div>
+    <div class="az" id="azBar" aria-label="Browse by letter" data-i18n-aria="azAria"></div>
   </section>
 
   <!-- ======= add movie ======= -->
   <div class="addbox" id="addBox">
-    <h2>নতুন মুভি যোগ করুন</h2>
-    <p class="hint">
-      এখানে <b>পোস্টার, মুভির নাম আর Google Drive লিংক</b> বসান।
-      <b>“প্রিভিউ দেখুন”</b> চাপলে মুভিটা এখনই এই পেজে দেখা যাবে।
-      সবার জন্য স্থায়ীভাবে যোগ করতে <b>“লেখা কপি করুন”</b> চেপে লেখাটা Muse-কে পাঠিয়ে দিন — সাইটে যোগ হয়ে যাবে।
+    <h2 data-i18n="addTitle">Add a New Movie</h2>
+    <p class="hint" data-i18n-html="addHint">
+      Put the <b>poster, movie name and Google Drive links</b> here.
+      Tap <b>“Preview”</b> to see the movie on this page right away.
+      To add it permanently for everyone, tap <b>“Copy text”</b> and send the text to Muse — it will be added to the site.
     </p>
     <form class="form" id="addForm">
       <div class="field">
-        <label for="fTitle">মুভির নাম *</label>
-        <input id="fTitle" required placeholder="যেমন: Scene" />
+        <label for="fTitle" data-i18n="fTitle">Movie name *</label>
+        <input id="fTitle" required placeholder="e.g. Scene" data-i18n-ph="fTitlePh" />
       </div>
       <div class="field">
-        <label for="fYear">সাল</label>
+        <label for="fYear" data-i18n="fYear">Year</label>
         <input id="fYear" inputmode="numeric" placeholder="2026" />
       </div>
       <div class="field full">
-        <label for="fPoster">পোস্টারের ছবির লিংক (URL)</label>
-        <input id="fPoster" type="url" placeholder="https://… পোস্টারের ছবির লিংক" />
+        <label for="fPoster" data-i18n="fPoster">Poster image link (URL)</label>
+        <input id="fPoster" type="url" placeholder="https://… poster image link" data-i18n-ph="fPosterPh" />
       </div>
       <div class="field">
-        <label for="fCategory">ক্যাটাগরি</label>
+        <label for="fCategory" data-i18n="fCategory">Category</label>
         <select id="fCategory"></select>
       </div>
       <div class="field">
-        <label for="fRating">রেটিং (যদি থাকে)</label>
+        <label for="fRating" data-i18n="fRating">Rating (if any)</label>
         <input id="fRating" inputmode="decimal" placeholder="8.5" />
       </div>
       <div class="field">
-        <label for="f480">Google Drive লিংক — 480p</label>
+        <label for="f480" data-i18n="fDrive480">Google Drive link — 480p</label>
         <input id="f480" type="url" placeholder="https://drive.google.com/…" />
       </div>
       <div class="field">
-        <label for="f720">Google Drive লিংক — 720p</label>
+        <label for="f720" data-i18n="fDrive720">Google Drive link — 720p</label>
         <input id="f720" type="url" placeholder="https://drive.google.com/…" />
       </div>
       <div class="field">
-        <label for="f1080">Google Drive লিংক — 1080p</label>
+        <label for="f1080" data-i18n="fDrive1080">Google Drive link — 1080p</label>
         <input id="f1080" type="url" placeholder="https://drive.google.com/…" />
       </div>
     </form>
     <div class="form-actions">
-      <button type="button" class="btn btn-red" id="previewBtn">প্রিভিউ দেখুন</button>
-      <button type="button" class="btn btn-gray" id="copyBtn">লেখা কপি করুন</button>
+      <button type="button" class="btn btn-red" id="previewBtn" data-i18n="previewBtn">Preview</button>
+      <button type="button" class="btn btn-gray" id="copyBtn" data-i18n="copyBtn">Copy text</button>
     </div>
     <p class="form-msg" id="formMsg" role="status"></p>
   </div>
@@ -461,14 +489,14 @@
   <footer>
     <div class="flogo">MOVIE HUB 4U</div>
     <div class="foot-links">
-      <button type="button" data-nav="home">Home</button>
-      <button type="button" data-nav="movies">Movies</button>
-      <button type="button" data-nav="latest">Latest Movies</button>
-      <button type="button" data-nav="trending">Trending Now</button>
-      <button type="button" data-nav="browse">Categories</button>
-      <button type="button" data-nav="add">মুভি যোগ করুন</button>
+      <button type="button" data-nav="home" data-i18n="navHome">Home</button>
+      <button type="button" data-nav="movies" data-i18n="navMovies">Movies</button>
+      <button type="button" data-nav="latest" data-i18n="rowLatest">Latest Movies</button>
+      <button type="button" data-nav="trending" data-i18n="rowTrending">Trending Now</button>
+      <button type="button" data-nav="browse" data-i18n="footCategories">Categories</button>
+      <button type="button" data-nav="add" data-i18n="navAdd">Add Movie</button>
     </div>
-    <div class="copy">© 2026 MOVIE HUB 4U — নতুন মুভি, এক ক্লিকে।</div>
+    <div class="copy" data-i18n="footCopy">© 2026 MOVIE HUB 4U — New movies, one click away.</div>
   </footer>
 
   <!-- ======= movie detail modal ======= -->
@@ -477,12 +505,12 @@
       <div class="sheet-hero">
         <img id="dHero" alt="" />
         <div class="shade"></div>
-        <button type="button" class="close" id="closeBtn" aria-label="বন্ধ করুন">✕</button>
+        <button type="button" class="close" id="closeBtn" aria-label="Close" data-i18n-aria="closeAria">✕</button>
         <div class="sheet-hero-cap">
           <h2 id="dTitle"></h2>
           <a class="btn-play" id="dPlay" href="#" target="_blank" rel="noopener" hidden>
             <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5 L21 12 L6 20.5 Z" fill="#000"/></svg>
-            Play
+            <span data-i18n="play">Play</span>
           </a>
         </div>
       </div>
@@ -490,8 +518,8 @@
         <div class="sheet-meta" id="dMeta"></div>
         <p class="sub" id="dSub"></p>
         <div class="dl">
-          <h3>ডাউনলোড করুন</h3>
-          <p id="dlNote">পছন্দের কোয়ালিটিতে চাপ দিলেই Google Drive থেকে ডাউনলোড শুরু হবে।</p>
+          <h3 data-i18n="downloadTitle">Download</h3>
+          <p id="dlNote">Tap a quality and the download starts from Google Drive.</p>
           <div class="dl-grid" id="dlGrid"></div>
         </div>
       </div>
@@ -516,7 +544,8 @@ var MOVIES = [
     category: "English (Hollywood)",
     rating: null,
     added: "12 Dec 2026",
-    desc: "রহস্যময় সিলভার সার্ফারের আগমনে পৃথিবী হুমকির মুখে — ফ্যান্টাস্টিক ফোরকে এবার লড়তে হবে গ্রহ বাঁচানোর লড়াইয়ে। Play চাপলেই মুভিটা খুলে যাবে।",
+    desc: "রহস্যময় সিলভার সার্ফারের আগমনে পৃথিবী হুমকির মুখে — ফ্যান্টাস্টিক ফোরকে এবার লড়তে হবে গ্রহ বাঁচানোর লড়াইয়ে। চালান চাপলেই মুভিটা খুলে যাবে।",
+    descEn: "The mysterious Silver Surfer arrives and Earth is under threat — the Fantastic Four must fight to save the planet. Tap Play and the movie opens right away.",
     link: "https://t.me/movie_link_007/2",
     links: { "480p":"", "720p":"", "1080p":"" }
   }
@@ -525,8 +554,99 @@ var MOVIES = [
 var CATEGORIES = ["সব মুভি","Bangla","Hindi Dubbed","English (Hollywood)","Tamil","Telugu","Malayalam","Dual Audio","Animation","TV & Web Series"];
 var QUALITIES = ["480p","720p","1080p"];
 
-var state = { q:"", letter:"", category:"সব মুভি" };
+var state = { q:"", letter:"", category:"সব মুভি", lang:"en" };
 var previewMovies = [];
+var currentMovieId = null;
+
+/* ---------- language: English / বাংলা ---------- */
+var I18N = {
+  en: {
+    docTitle:"MOVIE HUB 4U — New Movie Downloads",
+    logoAria:"MOVIE HUB 4U home", navAria:"Main menu",
+    navHome:"Home", navMovies:"Movies", navLatest:"Latest", navAdd:"Add Movie",
+    searchAria:"Search", searchPh:"Titles, people, genres", searchInputAria:"Search movies",
+    heroAria:"Featured movie", heroKicker:"MOVIE HUB 4U Featured",
+    play:"Play", moreInfo:"More Info",
+    rowFeatured:"Featured", rowLatest:"Latest Movies", rowTrending:"Trending Now",
+    prevAria:"Previous movies", nextAria:"Next movies",
+    emptyTitle:"No movies found", emptyText:"Try a different name, or change the filter below.",
+    browse:"Browse", catAria:"Categories", azAria:"Browse by letter",
+    addTitle:"Add a New Movie",
+    addHint:"Put the <b>poster, movie name and Google Drive links</b> here. Tap <b>“Preview”</b> to see the movie on this page right away. To add it permanently for everyone, tap <b>“Copy text”</b> and send the text to Muse — it will be added to the site.",
+    fTitle:"Movie name *", fTitlePh:"e.g. Scene", fYear:"Year",
+    fPoster:"Poster image link (URL)", fPosterPh:"https://… poster image link",
+    fCategory:"Category", fRating:"Rating (if any)",
+    fDrive480:"Google Drive link — 480p", fDrive720:"Google Drive link — 720p", fDrive1080:"Google Drive link — 1080p",
+    previewBtn:"Preview", copyBtn:"Copy text",
+    footCategories:"Categories", footCopy:"© 2026 MOVIE HUB 4U — New movies, one click away.",
+    closeAria:"Close", downloadTitle:"Download",
+    heroFallback:"Watch it now on MOVIE HUB 4U. Tap Play and the movie opens right away.",
+    badgeFeatured:"FEATURED", badgeTrending:"TRENDING", badgeNew:"NEW",
+    previewAdded:"Just added (preview)", posterAlt:" poster", openLink:" — open link",
+    cast:"Cast: ", director:"Director: ", release:"Release: ",
+    dlNoteHas:"Tap a quality and the download starts from Google Drive.",
+    dlNoteLink:"Tap the Play button above and the movie opens right away. Google Drive download links are coming soon.",
+    dlNoteNone:"Google Drive download links for this movie are not added yet, coming soon.",
+    dlFromDrive:"Download from Google Drive", dlComingSoon:"Drive link coming soon",
+    msgNeedTitle:"Please enter the movie name first.",
+    msgCopied:"Text copied. Now paste it into the Muse and send — the movie will be added to the site for everyone.",
+    copyIntro:"Add a new movie:", copyName:"Name: ", copyCategory:"Category: ",
+    copyPoster:"Poster: ", copyPosterSeparate:"(sending the poster image separately)",
+    copyRating:"Rating: "
+  },
+  bn: {
+    docTitle:"MOVIE HUB 4U — নতুন মুভি ডাউনলোড",
+    logoAria:"MOVIE HUB 4U হোম", navAria:"মূল মেনু",
+    navHome:"হোম", navMovies:"মুভি", navLatest:"সর্বশেষ", navAdd:"মুভি যোগ করুন",
+    searchAria:"খুঁজুন", searchPh:"মুভির নাম খুঁজুন", searchInputAria:"মুভি খুঁজুন",
+    heroAria:"ফিচার্ড মুভি", heroKicker:"MOVIE HUB 4U ফিচার্ড",
+    play:"চালান", moreInfo:"বিস্তারিত",
+    rowFeatured:"ফিচার্ড", rowLatest:"সর্বশেষ মুভি", rowTrending:"ট্রেন্ডিং",
+    prevAria:"আগের মুভি", nextAria:"পরের মুভি",
+    emptyTitle:"কোনো মুভি পাওয়া যায়নি", emptyText:"অন্য নামে খুঁজুন, অথবা নিচের ফিল্টার বদলে দেখুন।",
+    browse:"ব্রাউজ করুন", catAria:"ক্যাটাগরি", azAria:"অক্ষর দিয়ে খুঁজুন",
+    addTitle:"নতুন মুভি যোগ করুন",
+    addHint:"এখানে <b>পোস্টার, মুভির নাম আর Google Drive লিংক</b> বসান। <b>“প্রিভিউ দেখুন”</b> চাপলে মুভিটা এখনই এই পেজে দেখা যাবে। সবার জন্য স্থায়ীভাবে যোগ করতে <b>“লেখা কপি করুন”</b> চেপে লেখাটা Muse-কে পাঠিয়ে দিন — সাইটে যোগ হয়ে যাবে।",
+    fTitle:"মুভির নাম *", fTitlePh:"যেমন: Scene", fYear:"সাল",
+    fPoster:"পোস্টারের ছবির লিংক (URL)", fPosterPh:"https://… পোস্টারের ছবির লিংক",
+    fCategory:"ক্যাটাগরি", fRating:"রেটিং (যদি থাকে)",
+    fDrive480:"Google Drive লিংক — 480p", fDrive720:"Google Drive লিংক — 720p", fDrive1080:"Google Drive লিংক — 1080p",
+    previewBtn:"প্রিভিউ দেখুন", copyBtn:"লেখা কপি করুন",
+    footCategories:"ক্যাটাগরি", footCopy:"© 2026 MOVIE HUB 4U — নতুন মুভি, এক ক্লিকে।",
+    closeAria:"বন্ধ করুন", downloadTitle:"ডাউনলোড করুন",
+    heroFallback:"এখনই দেখুন MOVIE HUB 4U-তে। চালান চাপলেই মুভিটা খুলে যাবে।",
+    badgeFeatured:"ফিচার্ড", badgeTrending:"ট্রেন্ডিং", badgeNew:"নতুন",
+    previewAdded:"এইমাত্র যোগ করা (প্রিভিউ)", posterAlt:" পোস্টার", openLink:" — লিংকে যান",
+    cast:"অভিনয়ে: ", director:"পরিচালক: ", release:"রিলিজ: ",
+    dlNoteHas:"পছন্দের কোয়ালিটিতে চাপ দিলেই Google Drive থেকে ডাউনলোড শুরু হবে।",
+    dlNoteLink:"উপরের চালান বাটনে চাপ দিলেই মুভিটা খুলে যাবে। Google Drive ডাউনলোড লিংক শীঘ্রই আসছে।",
+    dlNoteNone:"এই মুভির Google Drive ডাউনলোড লিংক এখনো বসানো হয়নি, শীঘ্রই আসছে।",
+    dlFromDrive:"Google Drive থেকে ডাউনলোড", dlComingSoon:"Drive লিংক শীঘ্রই আসছে",
+    msgNeedTitle:"আগে মুভির নাম লিখুন।",
+    msgCopied:"লেখা কপি হয়েছে। এখন Muse-এর চ্যাটে পেস্ট করে পাঠিয়ে দিন, মুভিটা সাইটে সবার জন্য যোগ হয়ে যাবে।",
+    copyIntro:"নতুন মুভি যোগ করো:", copyName:"নাম: ", copyCategory:"ক্যাটাগরি: ",
+    copyPoster:"পোস্টার: ", copyPosterSeparate:"(পোস্টারের ছবি আলাদা করে পাঠাচ্ছি)",
+    copyRating:"রেটিং: "
+  }
+};
+var CAT_LABELS = {
+  "সব মুভি":{en:"All Movies",bn:"সব মুভি"},
+  "Bangla":{en:"Bangla",bn:"বাংলা"},
+  "Hindi Dubbed":{en:"Hindi Dubbed",bn:"হিন্দি ডাবড"},
+  "English (Hollywood)":{en:"English (Hollywood)",bn:"ইংরেজি (হলিউড)"},
+  "Tamil":{en:"Tamil",bn:"তামিল"},
+  "Telugu":{en:"Telugu",bn:"তেলুগু"},
+  "Malayalam":{en:"Malayalam",bn:"মালয়ালম"},
+  "Dual Audio":{en:"Dual Audio",bn:"ডুয়াল অডিও"},
+  "Animation":{en:"Animation",bn:"অ্যানিমেশন"},
+  "TV & Web Series":{en:"TV & Web Series",bn:"টিভি ও ওয়েব সিরিজ"}
+};
+function t(key){ return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key; }
+function catLabel(c){ var l = CAT_LABELS[c]; return l ? l[state.lang] : c; }
+function movieDesc(m){
+  if(state.lang==="en") return m.descEn || m.desc || "";
+  return m.descBn || m.desc || "";
+}
 
 function allMovies(){ return previewMovies.concat(MOVIES); }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
@@ -541,17 +661,18 @@ function matches(m){
 }
 
 function cardHTML(m, badgeText){
-  var badge = badgeText || m.badge || "HD";
+  var badge = badgeText || (m.badge==="NEW" ? t("badgeNew") : (m.badge || "HD"));
   var rate = m.rating ? '<span class="rate">★ '+esc(m.rating)+'</span>' : "";
-  var inner = '<span class="poster"><img src="'+esc(m.poster)+'" alt="'+esc(m.title)+' পোস্টার" loading="lazy" />'
+  var added = m.addedPreview ? t("previewAdded") : (m.added || m.year || "");
+  var inner = '<span class="poster"><img src="'+esc(m.poster)+'" alt="'+esc(m.title + t("posterAlt"))+'" loading="lazy" />'
     + '<span class="badge">'+esc(badge)+'</span>' + rate
     + '<span class="hover-cap"><span class="play-c"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5 L20 12 L7 19.5 Z" fill="#000"/></svg></span>'
     + '<span class="t" style="display:block">'+esc(m.title)+'</span>'
-    + '<span class="m" style="display:block">'+esc([m.year, m.category].filter(Boolean).join(" · "))+'</span></span></span>'
+    + '<span class="m" style="display:block">'+esc([m.year, m.category ? catLabel(m.category) : ""].filter(Boolean).join(" · "))+'</span></span></span>'
     + '<h3>'+esc(m.title)+(m.year?' ('+esc(m.year)+')':'')+'</h3>'
-    + '<span class="meta">'+esc(m.added || m.year || "")+'</span>';
+    + '<span class="meta">'+esc(added)+'</span>';
   if(m.link){
-    return '<a class="card" href="'+esc(m.link)+'" target="_blank" rel="noopener" aria-label="'+esc(m.title)+' — লিংকে যান">'+inner+'</a>';
+    return '<a class="card" href="'+esc(m.link)+'" target="_blank" rel="noopener" aria-label="'+esc(m.title + t("openLink"))+'">'+inner+'</a>';
   }
   return '<button type="button" class="card" data-open="'+esc(m.id)+'">'+inner+'</button>';
 }
@@ -566,10 +687,10 @@ function renderHero(){
   if(m.rating) meta.push('<span class="match">★ '+esc(m.rating)+'</span>');
   if(m.year) meta.push('<span>'+esc(m.year)+'</span>');
   meta.push('<span class="hd">HD</span>');
-  if(m.category) meta.push('<span>'+esc(m.category)+'</span>');
+  if(m.category) meta.push('<span>'+esc(catLabel(m.category))+'</span>');
   $("heroMeta").innerHTML = meta.join("");
-  $("heroDesc").textContent = m.desc || "এখনই দেখুন MOVIE HUB 4U-তে। Play চাপলেই মুভিটা খুলে যাবে।";
-  $("heroAge").textContent = m.badge || "HD";
+  $("heroDesc").textContent = movieDesc(m) || t("heroFallback");
+  $("heroAge").textContent = m.badge==="NEW" ? t("badgeNew") : (m.badge || "HD");
   var play = $("heroPlay");
   if(m.link){ play.href = m.link; play.removeAttribute("data-open"); }
   else { play.href = "#"; play.setAttribute("data-open", m.id); }
@@ -585,11 +706,11 @@ function render(){
   });
 
   $("featuredTrack").innerHTML = (feats.length ? feats : list)
-    .map(function(m){return cardHTML(m,"FEATURED");}).join("");
+    .map(function(m){return cardHTML(m,t("badgeFeatured"));}).join("");
   $("latestTrack").innerHTML = list
     .map(function(m){return cardHTML(m);}).join("");
   $("trendingTrack").innerHTML = trending
-    .map(function(m){return cardHTML(m,"TRENDING");}).join("");
+    .map(function(m){return cardHTML(m,t("badgeTrending"));}).join("");
 
   var filtering = isFiltering();
   $("rowsBox").hidden = filtering;
@@ -597,8 +718,9 @@ function render(){
   if(filtering){
     var found = list.filter(matches);
     $("resultsTitle").textContent = state.q
-      ? "“" + state.q + "” — খোঁজার ফলাফল"
-      : (state.category!=="সব মুভি" ? state.category : "“" + state.letter + "” দিয়ে শুরু মুভি");
+      ? (state.lang==="bn" ? "“" + state.q + "” — খোঁজার ফলাফল" : "Results for “" + state.q + "”")
+      : (state.category!=="সব মুভি" ? catLabel(state.category)
+        : (state.lang==="bn" ? "“" + state.letter + "” দিয়ে শুরু মুভি" : "Movies starting with “" + state.letter + "”"));
     $("resultsGrid").innerHTML = found.map(function(m){return cardHTML(m);}).join("");
     $("noResult").hidden = found.length > 0;
   }
@@ -607,7 +729,7 @@ function render(){
     var n = c==="সব মুভি" ? list.length
       : list.filter(function(m){return m.category===c;}).length;
     return '<button type="button" class="chip-btn'+(state.category===c?" on":"")+'" data-cat="'+esc(c)+'">'
-      + esc(c) + ' <span style="opacity:.65">'+n+'</span></button>';
+      + esc(catLabel(c)) + ' <span style="opacity:.65">'+n+'</span></button>';
   }).join("");
 }
 
@@ -619,23 +741,24 @@ function resetFilters(){
 }
 
 /* ---------- detail modal ---------- */
-function openMovie(id){
+function openMovie(id, keepFocus){
   var m = allMovies().filter(function(x){return x.id===id;})[0];
   if(!m) return;
+  currentMovieId = id;
   $("dHero").src = m.poster;
   $("dTitle").textContent = m.title;
   var meta = [];
   if(m.rating) meta.push('<span class="match">★ '+esc(m.rating)+'</span>');
   if(m.year) meta.push('<span>'+esc(m.year)+'</span>');
   meta.push('<span class="hd">HD</span>');
-  if(m.category) meta.push('<span>'+esc(m.category)+'</span>');
+  if(m.category) meta.push('<span>'+esc(catLabel(m.category))+'</span>');
   $("dMeta").innerHTML = meta.join("");
 
   var sub = [];
-  if(m.desc) sub.push(m.desc);
-  if(m.cast) sub.push("অভিনয়ে: " + m.cast);
-  if(m.director) sub.push("পরিচালক: " + m.director);
-  if(m.release) sub.push("রিলিজ: " + m.release);
+  if(movieDesc(m)) sub.push(movieDesc(m));
+  if(m.cast) sub.push(t("cast") + m.cast);
+  if(m.director) sub.push(t("director") + m.director);
+  if(m.release) sub.push(t("release") + m.release);
   $("dSub").textContent = sub.join(" ");
 
   var play = $("dPlay");
@@ -644,14 +767,12 @@ function openMovie(id){
 
   var hasAny = QUALITIES.some(function(q){ return m.links && m.links[q]; });
   $("dlNote").textContent = hasAny
-    ? "পছন্দের কোয়ালিটিতে চাপ দিলেই Google Drive থেকে ডাউনলোড শুরু হবে।"
-    : (m.link
-        ? "উপরের Play বাটনে চাপ দিলেই মুভিটা খুলে যাবে। Google Drive ডাউনলোড লিংক শীঘ্রই আসছে।"
-        : "এই মুভির Google Drive ডাউনলোড লিংক এখনো বসানো হয়নি, শীঘ্রই আসছে।");
+    ? t("dlNoteHas")
+    : (m.link ? t("dlNoteLink") : t("dlNoteNone"));
   $("dlGrid").innerHTML = QUALITIES.map(function(q){
     var url = m.links && m.links[q];
     var inner = '<span class="q"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m0 0l-4.5-4.5M12 14l4.5-4.5M4 19h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'+q+'</span>'
-      + '<span class="s">'+(url ? "Google Drive থেকে ডাউনলোড" : "Drive লিংক শীঘ্রই আসছে")+'</span>';
+      + '<span class="s">'+(url ? t("dlFromDrive") : t("dlComingSoon"))+'</span>';
     return url
       ? '<a class="dl-btn" href="'+esc(url)+'" target="_blank" rel="noopener">'+inner+'</a>'
       : '<button type="button" class="dl-btn disabled" disabled aria-disabled="true">'+inner+'</button>';
@@ -659,11 +780,12 @@ function openMovie(id){
 
   $("overlay").classList.add("show");
   document.body.style.overflow = "hidden";
-  $("closeBtn").focus({preventScroll:true});
+  if(!keepFocus) $("closeBtn").focus({preventScroll:true});
 }
 function closeMovie(){
   $("overlay").classList.remove("show");
   document.body.style.overflow = "";
+  currentMovieId = null;
 }
 
 /* ---------- add-movie form ---------- */
@@ -676,7 +798,7 @@ function formMovie(){
     badge: "NEW", featured: true,
     category: $("fCategory").value,
     rating: $("fRating").value.trim() || null,
-    added: "এইমাত্র যোগ করা (প্রিভিউ)",
+    addedPreview: true,
     links: { "480p":$("f480").value.trim(), "720p":$("f720").value.trim(), "1080p":$("f1080").value.trim() }
   };
 }
@@ -693,8 +815,52 @@ function onScroll(){
 }
 window.addEventListener("scroll", onScroll, {passive:true});
 
+/* ---------- apply language ---------- */
+function renderCategoryOptions(){
+  var sel = $("fCategory");
+  var current = sel.value;
+  sel.innerHTML = CATEGORIES.slice(1).map(function(c){
+    return '<option value="'+esc(c)+'">'+esc(catLabel(c))+'</option>';
+  }).join("");
+  if(current) sel.value = current;
+}
+function applyLang(lang, save){
+  state.lang = (lang === "bn") ? "bn" : "en";
+  document.documentElement.lang = state.lang;
+  document.title = t("docTitle");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-lang]"), function(b){
+    var on = b.getAttribute("data-lang") === state.lang;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function(el){
+    el.textContent = t(el.getAttribute("data-i18n"));
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-html]"), function(el){
+    el.innerHTML = t(el.getAttribute("data-i18n-html"));
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-ph]"), function(el){
+    el.placeholder = t(el.getAttribute("data-i18n-ph"));
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria]"), function(el){
+    el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+  });
+  renderCategoryOptions();
+  renderHero();
+  render();
+  if(currentMovieId && $("overlay").classList.contains("show")){
+    openMovie(currentMovieId, true);
+  }
+  if(save){
+    try{ localStorage.setItem("moviehub4u-lang", state.lang); }catch(err){}
+  }
+}
+
 /* ---------- wiring ---------- */
 document.addEventListener("click", function(e){
+  var langBtn = e.target.closest("[data-lang]");
+  if(langBtn){ applyLang(langBtn.getAttribute("data-lang"), true); return; }
+
   var open = e.target.closest("[data-open]");
   if(open){ e.preventDefault(); openMovie(open.getAttribute("data-open")); return; }
 
@@ -758,25 +924,29 @@ document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeMovi
 
 $("previewBtn").addEventListener("click", function(){
   var m = formMovie();
-  if(!m.title){ formMsg("আগে মুভির নাম লিখুন।", true); $("fTitle").focus(); return; }
+  if(!m.title){ formMsg(t("msgNeedTitle"), true); $("fTitle").focus(); return; }
   previewMovies.unshift(m);
   resetFilters(); renderHero();
-  formMsg("“"+m.title+"” প্রিভিউতে যোগ হয়েছে, উপরে দেখুন। স্থায়ীভাবে সবার জন্য যোগ করতে “লেখা কপি করুন” চেপে Muse-কে পাঠান।");
+  formMsg(state.lang==="bn"
+    ? "“"+m.title+"” প্রিভিউতে যোগ হয়েছে, উপরে দেখুন। স্থায়ীভাবে সবার জন্য যোগ করতে “লেখা কপি করুন” চেপে Muse-কে পাঠান।"
+    : "“"+m.title+"” added as a preview — see it above. To add it permanently for everyone, tap “Copy text” and send it to Muse.");
   window.scrollTo({top:0,behavior:"smooth"});
 });
 $("copyBtn").addEventListener("click", function(){
   var m = formMovie();
-  if(!m.title){ formMsg("আগে মুভির নাম লিখুন।", true); $("fTitle").focus(); return; }
+  if(!m.title){ formMsg(t("msgNeedTitle"), true); $("fTitle").focus(); return; }
   var lines = [
-    "নতুন মুভি যোগ করো:",
-    "নাম: " + m.title + (m.year ? " ("+m.year+")" : ""),
-    "ক্যাটাগরি: " + m.category,
-    "পোস্টার: " + ($("fPoster").value.trim() || "(পোস্টারের ছবি আলাদা করে পাঠাচ্ছি)")
+    t("copyIntro"),
+    t("copyName") + m.title + (m.year ? " ("+m.year+")" : ""),
+    t("copyCategory") + catLabel(m.category),
+    t("copyPoster") + ($("fPoster").value.trim() || t("copyPosterSeparate"))
   ];
-  if(m.rating) lines.push("রেটিং: " + m.rating);
-  QUALITIES.forEach(function(q){ if(m.links[q]) lines.push("Drive লিংক "+q+": " + m.links[q]); });
+  if(m.rating) lines.push(t("copyRating") + m.rating);
+  QUALITIES.forEach(function(q){
+    if(m.links[q]) lines.push((state.lang==="bn" ? "Drive লিংক " : "Drive link ") + q + ": " + m.links[q]);
+  });
   var text = lines.join("\n");
-  function done(){ formMsg("লেখা কপি হয়েছে। এখন Muse-এর চ্যাটে পেস্ট করে পাঠিয়ে দিন, মুভিটা সাইটে সবার জন্য যোগ হয়ে যাবে।"); }
+  function done(){ formMsg(t("msgCopied")); }
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
   } else fallback();
@@ -784,7 +954,7 @@ $("copyBtn").addEventListener("click", function(){
     var ta = document.createElement("textarea");
     ta.value = text; document.body.appendChild(ta); ta.select();
     try{ document.execCommand("copy"); done(); }
-    catch(err){ formMsg("কপি হয়নি, লেখাটা নিজে লিখে পাঠান: " + text, true); }
+    catch(err){ formMsg((state.lang==="bn" ? "কপি হয়নি, লেখাটা নিজে লিখে পাঠান: " : "Copy failed, please send this text yourself: ") + text, true); }
     document.body.removeChild(ta);
   }
 });
@@ -793,11 +963,9 @@ $("copyBtn").addEventListener("click", function(){
 $("azBar").innerHTML = "#ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(function(L){
   return '<button type="button" data-letter="'+L+'">'+L+'</button>';
 }).join("");
-$("fCategory").innerHTML = CATEGORIES.slice(1).map(function(c){
-  return '<option value="'+esc(c)+'">'+esc(c)+'</option>';
-}).join("");
-renderHero();
-render();
+var savedLang = "en";
+try{ savedLang = localStorage.getItem("moviehub4u-lang") || "en"; }catch(err){}
+applyLang(savedLang, false);
 onScroll();
 </script>
 </body>
