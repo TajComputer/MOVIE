@@ -241,7 +241,8 @@
   @media(max-width:380px){.grid{grid-template-columns:repeat(2,1fr)}}
   [hidden]{display:none !important}
 
-  /* ================= add movie ================= */
+
+  /* ================= add movie (owner only, #admin) ================= */
   .addbox{
     margin:44px var(--pad) 0;background:var(--panel);border:1px solid var(--line);
     border-radius:8px;padding:28px;
@@ -350,7 +351,6 @@
       <button type="button" data-nav="home" class="on" data-i18n="navHome">Home</button>
       <button type="button" data-nav="movies" data-i18n="navMovies">Movies</button>
       <button type="button" data-nav="latest" data-i18n="navLatest">Latest</button>
-      <button type="button" data-nav="add" data-i18n="navAdd">Add Movie</button>
     </nav>
     <div class="search" id="searchBox">
       <button type="button" class="search-toggle" id="searchToggle" aria-label="Search" data-i18n-aria="searchAria">
@@ -436,8 +436,9 @@
     <div class="az" id="azBar" aria-label="Browse by letter" data-i18n-aria="azAria"></div>
   </section>
 
-  <!-- ======= add movie ======= -->
-  <div class="addbox" id="addBox">
+
+  <!-- ======= add movie (owner only: open with #admin) ======= -->
+  <div class="addbox" id="addBox" hidden>
     <h2 data-i18n="addTitle">Add a New Movie</h2>
     <p class="hint" data-i18n-html="addHint">
       Put the <b>poster, movie name and Google Drive links</b> here.
@@ -494,7 +495,6 @@
       <button type="button" data-nav="latest" data-i18n="rowLatest">Latest Movies</button>
       <button type="button" data-nav="trending" data-i18n="rowTrending">Trending Now</button>
       <button type="button" data-nav="browse" data-i18n="footCategories">Categories</button>
-      <button type="button" data-nav="add" data-i18n="navAdd">Add Movie</button>
     </div>
     <div class="copy" data-i18n="footCopy">© 2026 MOVIE HUB 4U — New movies, one click away.</div>
   </footer>
@@ -563,7 +563,7 @@ var I18N = {
   en: {
     docTitle:"MOVIE HUB 4U — New Movie Downloads",
     logoAria:"MOVIE HUB 4U home", navAria:"Main menu",
-    navHome:"Home", navMovies:"Movies", navLatest:"Latest", navAdd:"Add Movie",
+    navHome:"Home", navMovies:"Movies", navLatest:"Latest",
     searchAria:"Search", searchPh:"Titles, people, genres", searchInputAria:"Search movies",
     heroAria:"Featured movie", heroKicker:"MOVIE HUB 4U Featured",
     play:"DOWNLOAD NOW", moreInfo:"More Info",
@@ -582,12 +582,12 @@ var I18N = {
     closeAria:"Close", downloadTitle:"Download",
     heroFallback:"Watch it now on MOVIE HUB 4U. Tap DOWNLOAD NOW and the movie opens right away.",
     badgeFeatured:"FEATURED", badgeTrending:"TRENDING", badgeNew:"NEW",
-    previewAdded:"Just added (preview)", posterAlt:" poster", openLink:" — open link",
+    posterAlt:" poster", openLink:" — open link",
     cast:"Cast: ", director:"Director: ", release:"Release: ",
     dlNoteHas:"Tap a quality and the download starts from Google Drive.",
     dlNoteLink:"Tap the DOWNLOAD NOW button above and the movie opens right away. Google Drive download links are coming soon.",
     dlNoteNone:"Google Drive download links for this movie are not added yet, coming soon.",
-    dlFromDrive:"Download from Google Drive", dlComingSoon:"Drive link coming soon",
+    dlFromDrive:"Download from Google Drive", dlComingSoon:"Drive link coming soon", previewAdded:"Just added (preview)",
     msgNeedTitle:"Please enter the movie name first.",
     msgCopied:"Text copied. Now paste it into the Muse and send — the movie will be added to the site for everyone.",
     copyIntro:"Add a new movie:", copyName:"Name: ", copyCategory:"Category: ",
@@ -597,7 +597,7 @@ var I18N = {
   bn: {
     docTitle:"MOVIE HUB 4U — নতুন মুভি ডাউনলোড",
     logoAria:"MOVIE HUB 4U হোম", navAria:"মূল মেনু",
-    navHome:"হোম", navMovies:"মুভি", navLatest:"সর্বশেষ", navAdd:"মুভি যোগ করুন",
+    navHome:"হোম", navMovies:"মুভি", navLatest:"সর্বশেষ",
     searchAria:"খুঁজুন", searchPh:"মুভির নাম খুঁজুন", searchInputAria:"মুভি খুঁজুন",
     heroAria:"ফিচার্ড মুভি", heroKicker:"MOVIE HUB 4U ফিচার্ড",
     play:"এখনই ডাউনলোড", moreInfo:"বিস্তারিত",
@@ -616,12 +616,12 @@ var I18N = {
     closeAria:"বন্ধ করুন", downloadTitle:"ডাউনলোড করুন",
     heroFallback:"এখনই দেখুন MOVIE HUB 4U-তে। ডাউনলোড বাটনে চাপলেই মুভিটা খুলে যাবে।",
     badgeFeatured:"ফিচার্ড", badgeTrending:"ট্রেন্ডিং", badgeNew:"নতুন",
-    previewAdded:"এইমাত্র যোগ করা (প্রিভিউ)", posterAlt:" পোস্টার", openLink:" — লিংকে যান",
+    posterAlt:" পোস্টার", openLink:" — লিংকে যান",
     cast:"অভিনয়ে: ", director:"পরিচালক: ", release:"রিলিজ: ",
     dlNoteHas:"পছন্দের কোয়ালিটিতে চাপ দিলেই Google Drive থেকে ডাউনলোড শুরু হবে।",
     dlNoteLink:"উপরের এখনই ডাউনলোড বাটনে চাপ দিলেই মুভিটা খুলে যাবে। Google Drive ডাউনলোড লিংক শীঘ্রই আসছে।",
     dlNoteNone:"এই মুভির Google Drive ডাউনলোড লিংক এখনো বসানো হয়নি, শীঘ্রই আসছে।",
-    dlFromDrive:"Google Drive থেকে ডাউনলোড", dlComingSoon:"Drive লিংক শীঘ্রই আসছে",
+    dlFromDrive:"Google Drive থেকে ডাউনলোড", dlComingSoon:"Drive লিংক শীঘ্রই আসছে", previewAdded:"এইমাত্র যোগ করা (প্রিভিউ)",
     msgNeedTitle:"আগে মুভির নাম লিখুন।",
     msgCopied:"লেখা কপি হয়েছে। এখন Muse-এর চ্যাটে পেস্ট করে পাঠিয়ে দিন, মুভিটা সাইটে সবার জন্য যোগ হয়ে যাবে।",
     copyIntro:"নতুন মুভি যোগ করো:", copyName:"নাম: ", copyCategory:"ক্যাটাগরি: ",
@@ -788,7 +788,8 @@ function closeMovie(){
   currentMovieId = null;
 }
 
-/* ---------- add-movie form ---------- */
+
+/* ---------- add-movie form (owner only, #admin) ---------- */
 function formMovie(){
   return {
     id: "preview-" + Date.now(),
@@ -808,6 +809,12 @@ function formMsg(text, isErr){
   el.className = "form-msg" + (isErr ? " err" : "");
   el.style.display = "block";
 }
+function syncAdminForm(scroll){
+  var show = window.location.hash === "#admin";
+  $("addBox").hidden = !show;
+  if(show && scroll) $("addBox").scrollIntoView({behavior:"smooth"});
+}
+window.addEventListener("hashchange", function(){ syncAdminForm(true); });
 
 /* ---------- navbar solid on scroll ---------- */
 function onScroll(){
@@ -903,7 +910,6 @@ document.addEventListener("click", function(e){
     if(k==="latest"){ resetFilters(); $("latestSec").scrollIntoView({behavior:"smooth"}); }
     if(k==="trending"){ resetFilters(); $("trendingSec").scrollIntoView({behavior:"smooth"}); }
     if(k==="browse") $("browseSec").scrollIntoView({behavior:"smooth"});
-    if(k==="add") $("addBox").scrollIntoView({behavior:"smooth"});
   }
 });
 
@@ -921,6 +927,7 @@ $("logoHome").addEventListener("click", function(e){
 $("closeBtn").addEventListener("click", closeMovie);
 $("overlay").addEventListener("click", function(e){ if(e.target===this) closeMovie(); });
 document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeMovie(); });
+
 
 $("previewBtn").addEventListener("click", function(){
   var m = formMovie();
@@ -966,6 +973,7 @@ $("azBar").innerHTML = "#ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(function(L){
 var savedLang = "en";
 try{ savedLang = localStorage.getItem("moviehub4u-lang") || "en"; }catch(err){}
 applyLang(savedLang, false);
+syncAdminForm(window.location.hash === "#admin");
 onScroll();
 </script>
 </body>
